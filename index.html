@@ -1,0 +1,217 @@
+<!doctype html><html lang="de"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Verbolé</title><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon-192.png"><meta name="theme-color" content="#23483e"><meta name="apple-mobile-web-app-capable" content="yes"><style>
+*{box-sizing:border-box}body{margin:0;background:#f4f3ee;color:#243b35;font:16px system-ui}header{background:#23483e;color:white;padding:28px max(5%,calc((100% - 1000px)/2));}h1{font-size:30px;margin:8px 0}main{max-width:1000px;margin:auto;padding:20px}nav{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:20px}button,select,input{font:inherit;border:1px solid #c8d2ca;border-radius:10px;padding:12px;background:white;color:inherit}button{cursor:pointer}button.primary,button.active{background:#285b4c;color:white;border-color:#285b4c}section{background:white;border:1px solid #dce1d8;border-radius:18px;padding:24px;margin:12px 0}small,.muted{color:#66776d}header small{color:#d9e7df}h2{margin-top:0}h3{margin-bottom:8px}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px}.stat{background:#eaf0e8;padding:18px;border-radius:12px}.stat b{display:block;font-size:28px}label{display:block;margin:10px 0 5px}select,input{max-width:100%;width:100%}.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}table{width:100%;border-collapse:collapse}td,th{text-align:left;padding:9px;border-bottom:1px solid #e4e9e2}progress{width:100%;accent-color:#285b4c}#feedback{margin:12px 0;white-space:pre-line}.good{color:#17643e}.bad{color:#9b412b}button:disabled{opacity:.5}footer{padding:15px;color:#66776d;font-size:13px}@media(max-width:500px){main{padding:12px}section{padding:16px}h1{font-size:24px}}
+ .partyLayer{position:fixed;inset:0;pointer-events:none;z-index:9999;overflow:hidden;display:grid;place-items:center}.partyMessage{font-size:clamp(28px,6vw,58px);font-weight:800;color:white;background:#285c48;padding:18px 30px;border-radius:20px;box-shadow:0 12px 50px #0003;animation:partyPop 1.65s both}.drama .partyMessage{background:#713e51}.confetti{position:absolute;top:-25px;width:10px;height:17px;border-radius:2px;animation:partyFall 1.8s ease-in both}.rose{position:absolute;top:15%;font-size:65px;animation:partyFall 1.7s ease-in both}.partyShake{animation:partyShake .45s ease-in-out}@keyframes partyPop{0%{opacity:0;transform:scale(.6)}18%,75%{opacity:1;transform:scale(1)}100%{opacity:0;transform:scale(.95)}}@keyframes partyFall{to{transform:translate(var(--drift,0px),110vh) rotate(400deg);opacity:.2}}@keyframes partyShake{20%,60%{transform:translateX(-5px)}40%,80%{transform:translateX(5px)}}@media(prefers-reduced-motion:reduce){.confetti,.rose{display:none}.partyMessage,.partyShake{animation:none}}</style><header><small>ESPAÑOL · ESPAÑA · A1 BIS B2</small><h1>Verbolé</h1><div>Dein persönliches Sprachtraining · 15 Minuten täglich</div></header><main><nav id="nav"></nav><div id="app"></div><footer>Lokale Anwendung · Lernstand bleibt in diesem Browser, sofern dessen Speicher verfügbar ist.</footer></main><script>
+const raw=`hablar|sprechen
+comer|essen
+vivir|leben
+ser|sein (Eigenschaft)
+estar|sein (Zustand)
+tener|haben
+ir|gehen, fahren
+hacer|machen
+poder|können
+querer|wollen
+venir|kommen
+decir|sagen
+ver|sehen
+dar|geben
+saber|wissen
+conocer|kennen
+poner|stellen, legen
+salir|hinausgehen
+leer|lesen
+escribir|schreiben
+trabajar|arbeiten
+estudiar|lernen
+aprender|erlernen
+comprar|kaufen
+beber|trinken
+viajar|reisen
+escuchar|zuhören
+mirar|anschauen
+necesitar|brauchen
+buscar|suchen
+encontrar|finden
+pensar|denken
+sentir|fühlen
+dormir|schlafen
+pedir|bitten, bestellen
+volver|zurückkehren
+empezar|anfangen
+terminar|beenden
+llevar|tragen
+traer|bringen
+abrir|öffnen
+cerrar|schließen
+entender|verstehen
+preferir|bevorzugen
+jugar|spielen
+seguir|folgen
+conseguir|erreichen
+perder|verlieren
+recordar|sich erinnern
+olvidar|vergessen
+llamar|rufen
+llegar|ankommen
+pasar|verbringen, vorbeigehen
+quedar|bleiben, sich verabreden
+entrar|eintreten
+esperar|warten, hoffen
+ayudar|helfen
+preguntar|fragen
+responder|antworten
+contestar|antworten
+explicar|erklären
+enseñar|unterrichten, zeigen
+mostrar|zeigen
+usar|benutzen
+utilizar|verwenden
+pagar|bezahlen
+costar|kosten
+vender|verkaufen
+alquilar|mieten
+reservar|reservieren
+cocinar|kochen
+preparar|vorbereiten
+limpiar|putzen
+lavar|waschen
+arreglar|reparieren
+cambiar|wechseln
+ordenar|ordnen
+organizar|organisieren
+visitar|besuchen
+caminar|zu Fuß gehen
+correr|laufen
+nadar|schwimmen
+bailar|tanzen
+cantar|singen
+tocar|berühren, spielen
+pintar|malen
+dibujar|zeichnen
+practicar|üben
+entrenar|trainieren
+descansar|ausruhen
+disfrutar|genießen
+gustar|gefallen
+encantar|begeistern
+amar|lieben
+odiar|hassen
+desear|wünschen
+aceptar|akzeptieren
+rechazar|ablehnen
+invitar|einladen
+celebrar|feiern
+compartir|teilen
+recibir|empfangen
+enviar|senden
+mandar|schicken
+contar|zählen, erzählen
+conversar|sich unterhalten
+comentar|kommentieren
+informar|informieren
+avisar|Bescheid geben
+confirmar|bestätigen
+cancelar|stornieren
+firmar|unterschreiben
+revisar|überprüfen
+comprobar|prüfen
+controlar|kontrollieren
+solucionar|lösen
+resolver|lösen
+reparar|reparieren
+funcionar|funktionieren
+encender|einschalten
+apagar|ausschalten
+conectar|verbinden
+desconectar|trennen
+instalar|installieren
+guardar|aufbewahren
+borrar|löschen
+copiar|kopieren
+imprimir|drucken
+descargar|herunterladen
+subir|hinaufgehen, hochladen
+bajar|hinuntergehen
+mover|bewegen
+mudar|umziehen, wechseln
+construir|bauen
+destruir|zerstören
+crear|erschaffen
+diseñar|entwerfen
+decorar|dekorieren
+colocar|platzieren
+llenar|füllen
+vaciar|leeren
+cortar|schneiden
+romper|zerbrechen
+cubrir|bedecken
+descubrir|entdecken
+proteger|schützen
+cuidar|pflegen
+plantar|pflanzen
+regar|gießen
+crecer|wachsen
+nacer|geboren werden
+morir|sterben
+existir|existieren
+ocurrir|geschehen
+suceder|geschehen
+parecer|scheinen
+resultar|sich ergeben
+significar|bedeuten
+importar|wichtig sein
+faltar|fehlen
+sobrar|übrig sein
+permitir|erlauben
+prohibir|verbieten
+obligar|verpflichten
+intentar|versuchen
+lograr|schaffen
+decidir|entscheiden
+elegir|auswählen
+planear|planen
+prometer|versprechen
+cumplir|erfüllen
+mejorar|verbessern
+continuar|fortsetzen
+repetir|wiederholen
+traducir|übersetzen
+pronunciar|aussprechen
+corregir|korrigieren
+comparar|vergleichen
+añadir|hinzufügen
+quitar|entfernen
+mezclar|mischen
+probar|probieren
+servir|servieren
+freír|braten
+hervir|kochen
+calentar|erwärmen
+enfriar|abkühlen
+medir|messen
+pesar|wiegen
+conducir|fahren
+aparcar|parken
+cruzar|überqueren
+alcanzar|erreichen
+acompañar|begleiten
+recoger|abholen
+entregar|übergeben
+devolver|zurückgeben
+prestar|leihen
+cobrar|Geld einziehen
+ahorrar|sparen
+gastar|ausgeben`;const verbs=raw.split('\n').map(x=>x.split('|'));const P=['yo','tú','él / ella / usted','nosotros','vosotros','ellos / ellas / ustedes'];
+const T=['Presente','Futuro próximo','Pretérito perfecto','Pretérito indefinido','Pretérito imperfecto','Futuro simple','Condicional','Presente de subjuntivo','Pluscuamperfecto','Imperfecto de subjuntivo'];const G=['Gegenwart, Gewohnheiten und aktuelle Tatsachen. Stamm + Präsensendung.','ir im Präsens + a + Infinitiv. Für Pläne und Absichten.','haber im Präsens + Partizip. In Spanien oft für Ereignisse im noch laufenden Zeitraum: hoy, esta semana.','Abgeschlossene Ereignisse in einem vergangenen Zeitraum: ayer, el año pasado.','Hintergrund, Zustände und Gewohnheiten in der Vergangenheit: antes, de niño.','Infinitiv + Endung, bei manchen Verben mit verkürztem Stamm. Für Zukunft und Vermutungen.','Infinitiv + Endung. Für höfliche Bitten und hypothetische Möglichkeiten.','Nach vielen Ausdrücken von Wunsch, Zweifel und Gefühl: Espero que…, Quiero que…','haber im Imperfekt + Partizip. Für Ereignisse vor einem anderen vergangenen Ereignis.','Für hypothetische Situationen und abhängige Sätze in der Vergangenheit. Hier wird die Form auf ra geübt.'];
+const split=s=>s.split(' ');const pres={ser:'soy eres es somos sois son',estar:'estoy estás está estamos estáis están',tener:'tengo tienes tiene tenemos tenéis tienen',ir:'voy vas va vamos vais van',hacer:'hago haces hace hacemos hacéis hacen',poder:'puedo puedes puede podemos podéis pueden',querer:'quiero quieres quiere queremos queréis quieren',venir:'vengo vienes viene venimos venís vienen',decir:'digo dices dice decimos decís dicen',ver:'veo ves ve vemos veis ven',dar:'doy das da damos dais dan',saber:'sé sabes sabe sabemos sabéis saben',poner:'pongo pones pone ponemos ponéis ponen',salir:'salgo sales sale salimos salís salen',traer:'traigo traes trae traemos traéis traen',seguir:'sigo sigues sigue seguimos seguís siguen',conseguir:'consigo consigues consigue conseguimos conseguís consiguen',elegir:'elijo eliges elige elegimos elegís eligen',corregir:'corrijo corriges corrige corregimos corregís corrigen',freír:'frío fríes fríe freímos freís fríen',vaciar:'vacío vacías vacía vaciamos vaciáis vacían',enviar:'envío envías envía enviamos enviáis envían',continuar:'continúo continúas continúa continuamos continuáis continúan',enfriar:'enfrío enfrías enfría enfriamos enfriáis enfrían'};
+const dipE=split('pensar sentir empezar cerrar entender preferir perder calentar hervir querer'),dipO=split('dormir volver encontrar recordar costar contar mostrar comprobar resolver mover morir probar devolver poder'),raise=split('pedir repetir servir medir seguir conseguir elegir corregir freír'),zc=split('conocer parecer crecer nacer conducir traducir'),y=split('construir destruir');const fut={tener:'tendr',venir:'vendr',poner:'pondr',salir:'saldr',hacer:'har',decir:'dir',poder:'podr',querer:'querr',saber:'sabr'};const past={ser:'fui fuiste fue fuimos fuisteis fueron',ir:'fui fuiste fue fuimos fuisteis fueron',dar:'di diste dio dimos disteis dieron',ver:'vi viste vio vimos visteis vieron',hacer:'hice hiciste hizo hicimos hicisteis hicieron'};const ps={estar:'estuv',tener:'tuv',venir:'vin',poner:'pus',poder:'pud',querer:'quis',saber:'sup',decir:'dij',traer:'traj',conducir:'conduj',traducir:'traduj'};const pp={hacer:'hecho',decir:'dicho',ver:'visto',poner:'puesto',volver:'vuelto',devolver:'devuelto',resolver:'resuelto',abrir:'abierto',escribir:'escrito',romper:'roto',cubrir:'cubierto',descubrir:'descubierto',morir:'muerto',freír:'frito',leer:'leído',traer:'traído'};const sub={ser:'sea seas sea seamos seáis sean',ir:'vaya vayas vaya vayamos vayáis vayan',estar:'esté estés esté estemos estéis estén',dar:'dé des dé demos deis den',saber:'sepa sepas sepa sepamos sepáis sepan',ver:'vea veas vea veamos veáis vean'};
+function last(s,a,b){let i=s.lastIndexOf(a);return i<0?s:s.slice(0,i)+b+s.slice(i+a.length)}function spell(s,e){if(/^[eiéí]/.test(e)){if(s.endsWith('c'))return s.slice(0,-1)+'qu';if(s.endsWith('g'))return s+'u';if(s.endsWith('z'))return s.slice(0,-1)+'c'}return s}function conj(v,t,i){let s=v.slice(0,-2),a=v.endsWith('ar'),r=v.endsWith('ir'),k=i!==3&&i!==4,d=s;if(dipE.includes(v))d=last(s,'e','ie');if(dipO.includes(v))d=last(s,'o','ue');if(raise.includes(v))d=last(s,'e','i');if(v==='jugar')d='jueg';let red=r?(dipE.includes(v)||raise.includes(v)?last(s,'e','i'):dipO.includes(v)?last(s,'o','u'):s):s;let part=pp[v]||s+(a?'ado':'ido');if(t===0){if(pres[v])return split(pres[v])[i];let e=split(a?'o as a amos áis an':r?'o es e imos ís en':'o es e emos éis en')[i];if(y.includes(v)&&k)return s+'y'+e;if(i===0&&zc.includes(v))return s.slice(0,-1)+'zco';if(i===0&&s.endsWith('g')&&r)return s.slice(0,-1)+'jo';return (k?d:s)+e}if(t===1)return split(pres.ir)[i]+' a '+v;if(t===2||t===8)return split(t===2?'he has ha hemos habéis han':'había habías había habíamos habíais habían')[i]+' '+part;if(t===3){if(past[v])return split(past[v])[i];if(ps[v])return ps[v]+split(ps[v].endsWith('j')?'e iste o imos isteis eron':'e iste o imos isteis ieron')[i];if(y.includes(v)||['leer','creer'].includes(v)){let e=split(y.includes(v)?'í iste yó imos isteis yeron':'í íste yó ímos ísteis yeron')[i];return s+e}let e=split(a?'é aste ó amos asteis aron':'í iste ió imos isteis ieron')[i];return (a?spell(s,e):i===2||i===5?red:s)+e}if(t===4){if(v==='ser')return split('era eras era éramos erais eran')[i];if(v==='ir')return split('iba ibas iba íbamos ibais iban')[i];if(v==='ver')return split('veía veías veía veíamos veíais veían')[i];return s+split(a?'aba abas aba ábamos abais aban':'ía ías ía íamos íais ían')[i]}if(t===5||t===6)return (fut[v]||v)+split(t===5?'é ás á emos éis án':'ía ías ía íamos íais ían')[i];if(t===7){if(sub[v])return split(sub[v])[i];let e=split(a?'e es e emos éis en':'a as a amos áis an')[i];let stem=conj(v,0,0).slice(0,-1);if(!k&&(dipE.includes(v)||dipO.includes(v)||raise.includes(v)||v==='jugar'))stem=red;if(a)stem=spell(stem,e);if(y.includes(v))stem=s+'y';return stem+e}let base=conj(v,3,5).slice(0,-3);if(i===3){let j=Math.max(base.lastIndexOf('a'),base.lastIndexOf('e'),base.lastIndexOf('i'),base.lastIndexOf('o'),base.lastIndexOf('u'));base=base.slice(0,j)+({'a':'á','e':'é','i':'í','o':'ó','u':'ú'}[base[j]]||'')+base.slice(j+1)}return base+split('ra ras ra ramos rais ran')[i]}
+// Additional spelling and stem exceptions.
+dipE.push('regar');const original=conj;conj=function(v,t,i){if(v==='prohibir'&&(t===0||t===7)){return split(t===0?'prohíbo prohíbes prohíbe prohibimos prohibís prohíben':'prohíba prohíbas prohíba prohibamos prohibáis prohíban')[i]}if(v==='vaciar'||v==='enviar'||v==='continuar'||v==='enfriar'){if(t===7){let s=pres[v].split(' ')[0].slice(0,-1);if(i===3||i===4)s=v.slice(0,-2);return s+split('e es e emos éis en')[i]}}if(t===2||t===8){if(['construir','destruir'].includes(v))return split(t===2?'he has ha hemos habéis han':'había habías había habíamos habíais habían')[i]+' '+v.slice(0,-2)+'ido'}if(t===7&&['seguir','conseguir'].includes(v))return (v==='seguir'?'sig':'consig')+split('a as a amos áis an')[i];if(t===7&&['elegir','corregir','proteger','recoger'].includes(v)){let s=v.slice(0,-2);if(['elegir','corregir'].includes(v))s=last(s,'e','i');return s.slice(0,-1)+'j'+split('a as a amos áis an')[i]}if(t===0&&i===0&&['proteger','recoger'].includes(v))return v.slice(0,-3)+'jo';if(t===3&&['freír','reír'].includes(v))return split('freí freíste frió freímos freísteis frieron')[i];if(t===7&&v==='freír')return split('fría frías fría friamos friáis frían')[i];if(t===7&&v==='jugar'&&(i===3||i===4))return 'jugu'+split('e es e emos éis en')[i];return original(v,t,i)};
+let data={records:{},days:{},lesson:0};let storage=true;try{data=JSON.parse(localStorage.getItem('verbole-v1'))||data}catch(e){storage=false}function save(){if(window.cloudSave)window.cloudSave();try{localStorage.setItem('verbole-v1',JSON.stringify(data))}catch(e){storage=false}}const day=()=>new Date().toLocaleDateString('sv-SE');let active='Start',q=null,done=false,session=0,start=0;const app=document.getElementById('app');const nav=document.getElementById('nav');const tabs=['Start','Lernpfad','Freies Training','Satztraining','Wiederholung','Lexikon','Fortschritt'];let selectedT=0,selectedV='all';const opts=(arr,sel)=>arr.map((x,i)=>`<option value="${i}" ${i==sel?'selected':''}>${x}</option>`).join('');function go(x){active=x;q=null;done=false;render()}function stats(){let r=Object.values(data.records);return [r.reduce((a,b)=>a+b.n,0),r.reduce((a,b)=>a+b.ok,0),r.filter(x=>x.miss).length]};function render(){nav.innerHTML=tabs.map(x=>`<button class="${x===active?'active':''}" onclick="go('${x}')">${x}</button>`).join('');let [n,ok,miss]=stats();let mins=Math.floor((data.days[day()]||0)/60);if(active==='Start'||active==='Fortschritt'){app.innerHTML=`<section><h2>${active==='Start'?'Hola, ¿qué tal?':'Dein Lernfortschritt'}</h2><p>Heute: ${mins} von 15 Minuten</p><progress max="15" value="${mins}"></progress><div class="grid" style="margin-top:16px"><div class="stat"><b>${verbs.length}</b>Verben im Lexikon</div><div class="stat"><b>${n?Math.round(ok/n*100):0}%</b>Richtige Antworten</div><div class="stat"><b>${miss}</b>Offene Wiederholungen</div><div class="stat"><b>${n}</b>Antworten insgesamt</div></div><div class="actions"><button class="primary" onclick="go('Lernpfad')">Lektion starten</button><button onclick="go('Wiederholung')">Fehler üben</button></div>${storage?'':'<p>Browserspeicher nicht verfügbar.</p>'}</section><section><h3>Dein Lernweg</h3>${T.map((t,i)=>`<p>${i+1}. ${t} · ${i<data.lesson?'abgeschlossen':i===data.lesson?'aktuell':'offen'}</p>`).join('')}</section>`;return}if(active==='Lexikon'){app.innerHTML=`<section><h2>Konjugationslexikon</h2><label>Verb suchen</label><input id="search" placeholder="Spanisch oder Deutsch" oninput="filter()"><select id="lex" onchange="table()">${verbs.map((v,i)=>`<option value="${i}">${v[0]} · ${v[1]}</option>`).join('')}</select><div id="tables"></div></section>`;table();return}if(active==='Lernpfad'){selectedT=Math.min(data.lesson,T.length-1);app.innerHTML=`<section><small>Lektion ${selectedT+1} von ${T.length}</small><h2>${T[selectedT]}</h2><p>${G[selectedT]}</p><p>Beispiel: ${conj('hablar',selectedT,0)} · ${conj('comer',selectedT,1)} · ${conj('vivir',selectedT,3)}</p><p>Beantworte 10 Aufgaben. Ab 80 % richtigen Antworten kannst du die nächste Lektion beginnen.</p><button class="primary" onclick="session=0;start=0;next()">Übung beginnen</button></section><div id="exercise"></div>`;return}app.innerHTML=`<section><h2>${active}</h2>${active==='Wiederholung'?`<p>${miss} offene Fehler. Richtige Antworten entfernen sie aus der Wiederholungsliste.</p>`:active==='Satztraining'?'<p>Ergänze das fehlende Verb im spanischen Alltagssatz.</p>':`<label>Zeitform</label><select onchange="selectedT=+this.value">${opts(T,selectedT)}</select><label>Verb</label><select onchange="selectedV=this.value"><option value="all">Alle Verben</option>${verbs.map((v,i)=>`<option value="${i}">${v[0]} · ${v[1]}</option>`).join('')}</select>`}<button class="primary" style="margin-top:12px" onclick="session=0;start=0;next()">Training starten</button></section><div id="exercise"></div>`}
+const sentences=[['hablar',0,0,'Cada día ___ español.','Jeden Tag spreche ich Spanisch.'],['comer',0,3,'Nosotros ___ en casa.','Wir essen zu Hause.'],['ir',0,1,'¿___ al gimnasio hoy?','Gehst du heute ins Fitnessstudio?'],['tener',0,4,'¿___ una reserva?','Habt ihr eine Reservierung?'],['viajar',1,0,'Mañana ___ a España.','Morgen werde ich nach Spanien reisen.'],['comprar',2,0,'Hoy ___ pan.','Heute habe ich Brot gekauft.'],['visitar',3,3,'Ayer ___ un museo.','Gestern besuchten wir ein Museum.'],['vivir',4,0,'Antes ___ en Roma.','Früher lebte ich in Rom.'],['volver',5,0,'Mañana ___ a casa.','Morgen werde ich nach Hause zurückkehren.'],['querer',6,0,'___ un café, por favor.','Ich hätte gerne einen Kaffee.'],['venir',7,1,'Espero que ___ mañana.','Ich hoffe, dass du morgen kommst.'],['terminar',8,3,'Ya ___ el trabajo cuando llegó.','Wir hatten die Arbeit schon beendet, als er ankam.'],['tener',9,0,'Si ___ tiempo, viajaría más.','Wenn ich Zeit hätte, würde ich mehr reisen.'],['pedir',0,0,'___ una cerveza.','Ich bestelle ein Bier.'],['hacer',0,3,'___ deporte los lunes.','Wir treiben montags Sport.'],['pagar',3,0,'Ayer ___ la cuenta.','Gestern bezahlte ich die Rechnung.'],['escribir',2,4,'¿___ el correo?','Habt ihr die E-Mail geschrieben?']];const rand=n=>Math.floor(Math.random()*n);function next(){done=false;let v,t,i,s=null;if(active==='Wiederholung'){let keys=Object.keys(data.records).filter(k=>data.records[k].miss);if(!keys.length){document.getElementById('exercise').innerHTML='<section>Keine offenen Fehler.</section>';return} [v,t,i]=keys[rand(keys.length)].split('|');t=+t;i=+i}else if(active==='Satztraining'){s=sentences[rand(sentences.length)];[v,t,i]=s}else{v=verbs[active==='Lernpfad'?rand(Math.min(20+data.lesson*15,verbs.length)):selectedV==='all'?rand(verbs.length):+selectedV][0];t=selectedT;i=rand(6)}q={v,t,i,s,time:Date.now()};document.getElementById('exercise').innerHTML=`<section><small>${T[t]} · Aufgabe ${session+1}</small><h2>${s?s[3]:v}</h2><p>${s?s[4]:verbs.find(x=>x[0]===v)[1]} · ${P[i]}</p><form onsubmit="return false"><input id="answer" autocomplete="off" placeholder="Deine Antwort"><div class="actions">${[...'áéíóúñü'].map(c=>`<button type="button" onclick="document.getElementById('answer').value+='${c}'">${c}</button>`).join('')}</div><div id="feedback" role="status"></div><div class="actions"><button id="checkButton" type="button" onclick="gradeAnswer(false)" class="primary">Prüfen</button><button id="showButton" type="button" onclick="gradeAnswer(true)">Lösung</button><button id="nextButton" type="button" hidden onclick="advance()">Weiter</button></div></form></section>`;document.getElementById('answer').addEventListener('keydown',function(e){if(e.key==='Enter'){e.preventDefault();gradeAnswer(false)}});document.getElementById('answer').focus()}
+function gradeAnswer(show){if(done)return;let input=document.getElementById('answer');if(!show&&!input.value.trim()){document.getElementById('feedback').textContent='Bitte gib zuerst eine Antwort ein.';input.focus();return;}done=true;let answer=conj(q.v,q.t,q.i),ok=!show&&input.value.trim().toLowerCase().replace(/\s+/g,' ')===answer;let key=[q.v,q.t,q.i].join('|'),r=data.records[key]||{n:0,ok:0,miss:false};r.n++;r.ok+=+ok;r.miss=!ok;data.records[key]=r;data.days[day()]=(data.days[day()]||0)+Math.min(120,Math.max(1,Math.round((Date.now()-q.time)/1000)));save();session++;start+=+ok;let f=document.getElementById('feedback');f.className=ok?'good':'bad';f.textContent=(ok?'¡Muy bien!':'Richtige Lösung: '+answer)+'\n'+G[q.t];input.disabled=true;document.getElementById('checkButton').disabled=true;document.getElementById('showButton').disabled=true;document.getElementById('nextButton').hidden=false;if(!show)celebrateVerb(ok)}
+function celebrateVerb(ok){document.querySelectorAll('.partyLayer').forEach(e=>e.remove());const layer=document.createElement('div');layer.className='partyLayer'+(ok?'':' drama');layer.setAttribute('aria-hidden','true');const msg=document.createElement('div');msg.className='partyMessage';const phrases=ok?['¡Fantástico!','¡Excelente!','¡Olé!','¡Muy bien!']:['¡Ay, madre mía!','¡Qué drama!','¡Ay, ay, ay!'];msg.textContent=phrases[rand(phrases.length)];layer.append(msg);if(ok){for(let i=0;i<65;i++){const c=document.createElement('i');c.className='confetti';c.style.left=Math.random()*100+'%';c.style.background=['#e6ad36','#db5970','#55a68a','#557fc4','#a779c9'][i%5];c.style.animationDelay=Math.random()*.4+'s';c.style.setProperty('--drift',(Math.random()*180-90)+'px');layer.append(c)}}else{const rose=document.createElement('span');rose.className='rose';rose.textContent='🥀';layer.append(rose);const panel=document.querySelector('#exercise section');if(panel){panel.classList.add('partyShake');setTimeout(()=>panel.classList.remove('partyShake'),500)}}document.body.append(layer);setTimeout(()=>layer.remove(),2200);}
+
+function advance(){if(active==='Lernpfad'&&session>=10){let passed=start>=8;if(passed)data.lesson=Math.max(data.lesson,selectedT+1);save();document.getElementById('exercise').innerHTML=`<section><h2>${start} von 10 richtig</h2><p>${passed?'Lektion abgeschlossen.':'Wiederhole diese Lektion noch einmal.'}</p><button onclick="go('Lernpfad')">Zum Lernpfad</button></section>`}else next()}
+function filter(){let s=document.getElementById('search').value.toLowerCase();document.getElementById('lex').innerHTML=verbs.map((v,i)=>v.join(' ').toLowerCase().includes(s)?`<option value="${i}">${v[0]} · ${v[1]}</option>`:'').join('');table()}function table(){let v=verbs[document.getElementById('lex').value];document.getElementById('tables').innerHTML=v?T.map((t,j)=>`<h3>${t}</h3><small>${G[j]}</small><table>${P.map((p,i)=>`<tr><td>${p}</td><td>${conj(v[0],j,i)}</td></tr>`).join('')}</table>`).join(''):'Keine Treffer'}render();</script><script src="cloud.js"></script></html>
